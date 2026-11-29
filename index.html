@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#004B87" />
+  <meta name="description" content="Look up which GR & OTR a package belongs in." />
+  <title>MLS LCUS Assistant</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <img src="images/logo.png" alt="" onerror="this.remove()" />
+    </div>
+    <h1 class="title">MLS LCUS Assistant</h1>
+  </header>
+
+  <main>
+    <form id="lookup-form" class="search" autocomplete="off" novalidate>
+      <input
+        id="number-input"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="5"
+        placeholder="Enter ZIP"
+        aria-label="5 digit number"
+        aria-describedby="warning"
+        autofocus
+      />
+      <button type="submit" class="enter-btn" aria-label="Enter">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M5 12h12M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </form>
+
+    <p id="warning" class="warning" role="alert" hidden>ZIP Codes consist of five digits.</p>
+
+    <section id="result" class="result" aria-live="polite"></section>
+  </main>
+
+  <footer class="last-updated">Last Updated 11/29/26</footer>
+
+  <script src="sections.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
