@@ -1,6 +1,6 @@
 // Bump this version whenever a file is changed (e.g. sections.js)
 // so installed copies pick up the update.
-const CACHE = "mls-lcus-v1";
+const CACHE = "mls-lcus-v2";
 
 const ASSETS = [
   "./",
