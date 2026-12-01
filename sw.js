@@ -29,8 +29,19 @@ self.addEventListener("activate", (event) => {
 
 // Network first, fall back to cache — so edits show up right away when online,
 // and the app still works offline.
+// Only the app's own files are handled here. Everything else, including
+// Vercel Analytics requests, goes straight to the network and is never cached.
+const APP_PATHS = new Set(ASSETS.map((a) => new URL(a, self.registration.scope).pathname));
+
+function isAppFile(request) {
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return false;
+  if (request.mode === "navigate") return true;
+  return APP_PATHS.has(url.pathname) || /\/images\//.test(url.pathname);
+}
+
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+  if (event.request.method !== "GET" || !isAppFile(event.request)) return;
   event.respondWith(
     fetch(event.request)
       .then((res) => {
